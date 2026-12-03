@@ -13,7 +13,7 @@
 
     /* Now, when it's hidden, prevent the page from reacting (resizing) to its visibility change */
       #tabbrowser-tabbox {
-        margin: 0px !important;
+        margin: 20px !important;
       }
 
 
