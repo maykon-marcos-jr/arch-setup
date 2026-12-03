@@ -19,7 +19,7 @@
     "editor.tabCompletion": "on",
     "terminal.integrated.inheritEnv": false,
     "github.copilot.nextEditSuggestions.enabled": true,
-    "workbench.colorTheme": "matrixResolutions4128-2",
+    "workbench.colorTheme": "Zacess Yellow on Black",
     "github.copilot.enable": {
         "*": true,
         "plaintext": false,
@@ -91,7 +91,6 @@
         "chat.attach.image",
         "text.updateLinks.markdown"
     ],
-    "window.titleBarStyle": "native",
     "update.titleBar": false,
     "chat.agentsWindowTitleBarIcons.enabled": false,
     "chat.titleBar.openInAgentsWindow.enabled": false,
@@ -102,5 +101,19 @@
     "window.commandCenter": false,
     "workbench.activityBar.autoHide": true,
     "window.customTitleBarVisibility": "never",
-    "workbench.statusBar.visible": false
+    "workbench.layoutControl.enabled": false,
+    "workbench.layoutControl.type": "menu",
+    "workbench.navigationControl.enabled": false,
+    "workbench.editor.editorActionsLocation": "hidden",
+    "window.density.editorTabHeight": "compact",
+    "window.titleBarStyle": "native",
+    "window.menuBarVisibility": "hidden",
+    "spellchecker.documentTypes": [
+        "jupyter-notebook",
+        "markdown",
+        "latex",
+    ],
+    "workbench.editor.limit.value": 1,
+    "workbench.statusBar.visible": false,
+    "window.customMenuBarAltFocus": false
 }

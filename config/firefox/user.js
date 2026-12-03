@@ -250,6 +250,8 @@ user_pref("signon.rememberSignons", true);
 user_pref("spellchecker.dictionary", "en-US,pt-BR");
 // allows for customizing
 user_pref("toolkit.legacyUserProfileCustomizations.stylesheets", true);
+// prevents alt key to show menu bar
+user_pref("ui.key.menuAccessKeyFocuses", false);
 
 user_pref("widget.wayland.vsync.enabled", true);
 // DMABUF = modern Linux method to share GPU buffers between apps.
