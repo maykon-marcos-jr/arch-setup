@@ -137,16 +137,21 @@ hide_list=(
   'kitty.desktop'
   'kitty-open.desktop'
   'linguist'
-  'lstop'
+  'lstopo'
   'mpv'
+  'nwg-look'
   'nm-connection-editor'
-  'nvim'
+  'org.freedesktop.IBus.Setup'
+  'org.neovim.nvim'
   'qdbusviewer'
+  'qt5ct'
   'qv4l2'
   'qvidcap'
+  'wiremix'
   'wl-kbptr'
   'xgps'
   'xgpsspeed'
+  'yazi'
 )
 path="/usr/share/applications"
 for app in "${hide_list[@]}"; do
@@ -155,8 +160,8 @@ for app in "${hide_list[@]}"; do
     # if NoDisplay is not present, add it
     if ! grep -q "NoDisplay=" "$path/$app.desktop"; then
       sudo sed -i '/\[Desktop Entry\]/a NoDisplay=true' "$path/$app.desktop"
-      continue
+    else
+        sudo sed -i 's/NoDisplay=false/NoDisplay=true/g' "$path/$app.desktop"
     fi
-    sudo sed -i 's/NoDisplay=false/NoDisplay=true/g' "$path/$app.desktop"
   fi
 done
