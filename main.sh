@@ -49,6 +49,9 @@ bash ~/arch-setup/src/desktop.sh
 echo "installing hyprland and related apps"
 bash ~/arch-setup/src/hyprland.sh
 
+echo "installing and setting up virtual machines and emulators"
+bash ~/arch-setup/src/vm.sh
+
 # reboot if allowed
 read -p "Reboot now (recommended)? (y/N): " reboot_now
 if [[ "$reboot_now" == "y" || "$reboot_now" == "Y" ]]; then
