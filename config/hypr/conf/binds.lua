@@ -24,7 +24,7 @@ hl.bind("INSERT", hl.dsp.no_op())
 -- See https://wiki.hypr.land/Configuring/Keywords/
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
--- Example binds, see https://wiki.hypr.land/Configuring/Binds/ for more
+-- Example binds, see https://wiki.hypr.land/configuring/core/binds/ for more
 
 local function close_or_shutdown()
     local windows = hl.get_windows()
@@ -151,19 +151,11 @@ local function move_cursor_by(dx, dy)
         y = pos.y + dy,
     }))
 end
--- hl.bind(mainMod .. "+ ALT + down", hl.dsp.exec_cmd("wlrctl pointer move 0 10"), {repeating = true})
--- hl.bind(mainMod .. "+ ALT + up", hl.dsp.exec_cmd("wlrctl pointer move 0 -10"), {repeating = true})
--- hl.bind(mainMod .. "+ ALT + right", hl.dsp.exec_cmd("wlrctl pointer move 10 0"), {repeating = true})
--- hl.bind(mainMod .. "+ ALT + left", hl.dsp.exec_cmd("wlrctl pointer move -10 0"), {repeating = true})
 hl.bind(mainMod .. "+ ALT + down", function()  move_cursor_by(0, 10) end, { repeating = true })
 hl.bind(mainMod .. "+ ALT + up", function()  move_cursor_by(0, -10) end, { repeating = true })
 hl.bind(mainMod .. "+ ALT + right", function()  move_cursor_by(10, 0) end, { repeating = true })
 hl.bind(mainMod .. "+ ALT + left", function()  move_cursor_by(-10, 0) end, { repeating = true })
 -- faster movement
--- hl.bind(mainMod .. "+ CTRL + down", hl.dsp.exec_cmd("wlrctl pointer move 0 75"), {repeating = true})
--- hl.bind(mainMod .. "+ CTRL + up", hl.dsp.exec_cmd("wlrctl pointer move  0 -75"), {repeating = true})
--- hl.bind(mainMod .. "+ CTRL + right", hl.dsp.exec_cmd("wlrctl pointer move  75 0"), {repeating = true})
--- hl.bind(mainMod .. "+ CTRL + left", hl.dsp.exec_cmd("wlrctl pointer move  -75 0"), {repeating = true})
 hl.bind(mainMod .. "+ CTRL + down", function()  move_cursor_by(0, 75) end, { repeating = true })
 hl.bind(mainMod .. "+ CTRL + up", function()  move_cursor_by(0, -75) end, { repeating = true })
 hl.bind(mainMod .. "+ CTRL + right", function()  move_cursor_by(75, 0) end, { repeating = true })
@@ -181,3 +173,39 @@ hl.bind(mainMod .. "+ SHIFT + s", hl.dsp.exec_cmd("wlrctl pointer scroll 0 10"),
 hl.bind(mainMod .. "+ Return", hl.dsp.exec_cmd("wlrctl pointer click left"))
 -- Right button
 hl.bind(mainMod .. "+ KP_Enter", hl.dsp.exec_cmd("wlrctl pointer click right"))
+
+-- ESC ESC goes into a "movement mode" submap, where it is possible to move the cursor with the arrow keys, and click with Return or KP_Enter. Pressing ESC again exits this mode.
+hl.bind("CTRL + Escape", hl.dsp.submap("movement"))
+
+hl.define_submap("movement", function()
+    -- Set repeating binds for moving the cursor.
+    hl.bind("s", function()  move_cursor_by(0, 10) end, { repeating = true })
+    hl.bind("w", function()  move_cursor_by(0, -10) end, { repeating = true })
+    hl.bind("d", function()  move_cursor_by(10, 0) end, { repeating = true })
+    hl.bind("a", function()  move_cursor_by(-10, 0) end, { repeating = true })
+    -- faster movement
+    hl.bind("CTRL + s", function()  move_cursor_by(0, 100) end, { repeating = true })
+    hl.bind("CTRL + w", function()  move_cursor_by(0, -100) end, { repeating = true })
+    hl.bind("CTRL + d", function()  move_cursor_by(100, 0) end, { repeating = true })
+    hl.bind("CTRL + a", function()  move_cursor_by(-100, 0) end, { repeating = true })
+
+    -- Left button
+    hl.bind("Return", hl.dsp.exec_cmd("wlrctl pointer click left"))
+    -- Right button
+    hl.bind("SHIFT + Return", hl.dsp.exec_cmd("wlrctl pointer click right"))
+
+    -- Scrolling
+    hl.bind("down", hl.dsp.exec_cmd("wlrctl pointer scroll 10 0"), {repeating = true})
+    hl.bind("up", hl.dsp.exec_cmd("wlrctl pointer scroll -10 0"), {repeating = true})
+    hl.bind("right", hl.dsp.exec_cmd("wlrctl pointer scroll 0 10"), {repeating = true})
+    hl.bind("left", hl.dsp.exec_cmd("wlrctl pointer scroll 0 -10"), {repeating = true})
+    -- Faster scrolling
+    hl.bind("CTRL + down", hl.dsp.exec_cmd("wlrctl pointer scroll 100 0"), {repeating = true})
+    hl.bind("CTRL + up", hl.dsp.exec_cmd("wlrctl pointer scroll -100 0"), {repeating = true})
+    hl.bind("CTRL + right", hl.dsp.exec_cmd("wlrctl pointer scroll 0 100"), {repeating = true})
+    hl.bind("CTRL + left", hl.dsp.exec_cmd("wlrctl pointer scroll 0 -100"), {repeating = true})
+
+    -- Use `reset` to go back to the global submap
+    hl.bind("Escape", hl.dsp.submap("reset"))
+
+end)
