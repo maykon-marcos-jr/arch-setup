@@ -19,6 +19,7 @@ gnupg
 grub
 gst-plugin-pipewire
 ibus
+ip_tables
 less
 kdeconnect-git
 libcamera
